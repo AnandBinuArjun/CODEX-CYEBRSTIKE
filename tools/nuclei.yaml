@@ -1,0 +1,18 @@
+name: "nuclei"
+command: "nuclei"
+args: ["-u", "{target}"]
+enabled: true
+short_description: "Fast and customisable vulnerability scanner based on simple YAML based templates."
+parameters:
+  - name: "target"
+    type: "string"
+    description: "Target URL or IP"
+    required: true
+  - name: "templates"
+    type: "string"
+    flag: "-t"
+    description: "List of templates to run (e.g. cves, flaws)"
+  - name: "severity"
+    type: "string"
+    flag: "-s"
+    description: "Filter severity (critical, high, medium, low, info)"

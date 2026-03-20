@@ -1,0 +1,15 @@
+name: "nmap"
+command: "nmap"
+args: ["-sT", "-sV", "-sC"]
+enabled: true
+short_description: "Network mapping & service fingerprinting"
+parameters:
+  - name: "target"
+    type: "string"
+    description: "IP or domain"
+    required: true
+    position: 0
+  - name: "ports"
+    type: "string"
+    flag: "-p"
+    description: "Range, e.g. 1-1000"

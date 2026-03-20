@@ -1,0 +1,27 @@
+name: "httpx"
+command: "httpx"
+args: ["-l", "{list-file}"]
+enabled: true
+short_description: "Fast and multi-purpose HTTP toolkit that allows running multiple probes."
+parameters:
+  - name: "list-file"
+    type: "string"
+    description: "File containing a list of hosts to probe"
+    required: true
+  - name: "status-code"
+    type: "boolean"
+    flag: "-sc"
+    description: "Display status code"
+  - name: "content-length"
+    type: "boolean"
+    flag: "-cl"
+    description: "Display response content length"
+  - name: "title"
+    type: "boolean"
+    flag: "-title"
+    description: "Display page title"
+  - name: "method"
+    type: "string"
+    flag: "-x"
+    description: "HTTP method to use (e.g., GET, POST, PUT)"
+    default: "GET"

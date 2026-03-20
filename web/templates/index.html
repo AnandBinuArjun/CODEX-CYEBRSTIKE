@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberStrikeAI | AI-Native Security Platform</title>
+    <link rel="stylesheet" href="/static/css/app_v3.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-dark" data-theme="dark" style="background-color: #050505;">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i data-lucide="zap"></i></div>
+                <div class="logo-text">CyberStrike<span>AI</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-page="dashboard"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></li>
+                    <li data-page="chat"><i data-lucide="message-square"></i> <span>AI Assistant</span></li>
+                    <li data-page="tools"><i data-lucide="wrench"></i> <span>Security Tools</span></li>
+                    <li data-page="vulnerabilities"><i data-lucide="shield-alert"></i> <span>Vulnerabilities</span></li>
+                    <li data-page="webshells"><i data-lucide="terminal"></i> <span>WebShells</span></li>
+                    <li data-page="knowledge"><i data-lucide="book-open"></i> <span>Knowledge Base</span></li>
+                    <li data-page="settings"><i data-lucide="settings"></i> <span>Settings</span></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://avatar.vercel.sh/cyberstrike" alt="User">
+                    <div class="user-info">
+                        <span class="username">Anand Binu Arjun</span>
+                        <span class="role">Security Engineer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header>
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search for tools, scan targets, or knowledge...">
+                </div>
+                <div class="status-indicators">
+                    <button id="theme-toggle" class="btn btn-icon theme-btn" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <div class="status-item">
+                        <span class="pulsating-dot"></span>
+                        <span>MCP Online</span>
+                    </div>
+                    <div class="status-item">
+                        <i data-lucide="database"></i>
+                        <span>SQLite Active</span>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i data-lucide="plus"></i> New Scan
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Section Loader -->
+            <div id="section-container">
+                <!-- Dashboard Section (Default) -->
+                <section id="dashboard" class="page-section active">
+                    <div class="section-header">
+                        <h1>Dashboard <span>Overview</span></h1>
+                        <div class="time-range">
+                            <button class="active">24h</button>
+                            <button>7d</button>
+                            <button>30d</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="activity"></i></div>
+                            <div class="stat-value">1,248</div>
+                            <div class="stat-label">Security Tests Run</div>
+                            <div class="stat-trend trend-up">+12.5%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-red"><i data-lucide="alert-triangle"></i></div>
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Critical Vulns</div>
+                            <div class="stat-trend trend-up">+4</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-blue"><i data-lucide="network"></i></div>
+                            <div class="stat-value">152</div>
+                            <div class="stat-label">Mapped Targets</div>
+                            <div class="stat-trend trend-down">-2.1%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-green"><i data-lucide="zap"></i></div>
+                            <div class="stat-value">98.2%</div>
+                            <div class="stat-label">AI Success Rate</div>
+                            <div class="stat-trend trend-neutral">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-main-grid">
+                        <div class="chart-container glass">
+                            <h3>Attack-Chain Graph Intelligence</h3>
+                            <div class="mock-graph">
+                                <!-- Graph visualization will go here -->
+                                <div class="node host-node" style="top:50%;left:10%;">
+                                    <span class="node-label">Internet</span>
+                                </div>
+                                <div class="node target-node" style="top:50%;left:35%;">
+                                    <span class="node-label">target-app-1</span>
+                                    <div class="edge"></div>
+                                </div>
+                                <div class="node vuln-node high" style="top:30%;left:60%;">
+                                    <span class="node-label">SQL Injection</span>
+                                    <div class="edge"></div>
+                                </div>
+                                <div class="node vuln-node critical" style="top:70%;left:60%;">
+                                    <span class="node-label">RCE</span>
+                                    <div class="edge"></div>
+                                </div>
+                                <div class="node exploit-node" style="top:50%;left:85%;">
+                                    <span class="node-label">Data Exfiltration</span>
+                                    <div class="edge"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recent-vulns glass">
+                            <h3>Recent Discoveries</h3>
+                            <ul class="vuln-list">
+                                <li class="high">
+                                    <span class="severity">HIGH</span>
+                                    <span class="title">Stored XSS in /api/profile</span>
+                                    <span class="time">2 mins ago</span>
+                                </li>
+                                <li class="critical">
+                                    <span class="severity">CRITICAL</span>
+                                    <span class="title">Unauthenticated RCE (CVE-2024-X)</span>
+                                    <span class="time">15 mins ago</span>
+                                </li>
+                                <li class="medium">
+                                    <span class="severity">MEDIUM</span>
+                                    <span class="title">Info Leak in Headers</span>
+                                    <span class="time">1 hour ago</span>
+                                </li>
+                                <li class="low">
+                                    <span class="severity">LOW</span>
+                                    <span class="title">Cookie without HttpOnly flag</span>
+                                    <span class="time">4 hours ago</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- AI Assistant Section -->
+                <section id="chat" class="page-section">
+                    <div class="chat-layout">
+                        <div class="chat-sidebar">
+                            <div class="new-chat-btn">
+                                <button class="btn btn-outline full-width"><i data-lucide="plus"></i> New Conversation</button>
+                            </div>
+                            <div class="chat-history">
+                                <h4>Recent Sessions</h4>
+                                <div class="chat-history-item active">Cloud Recon Optimization</div>
+                                <div class="chat-history-item">Exploiting Vulnerable CMS</div>
+                                <div class="chat-history-item">Scanning Corporate API</div>
+                            </div>
+                        </div>
+                        <div class="chat-main">
+                            <div class="chat-header">
+                                <div class="chat-title-group">
+                                    <div class="chat-title">
+                                        <h2>New Engagement</h2>
+                                    </div>
+                                    <div class="role-selector-wrapper">
+                                        <select id="role-selector" class="select-nm">
+                                            <option value="penetration-testing">Penetration Testing</option>
+                                            <option value="ctf">CTF Expert</option>
+                                            <option value="web-app-scanning">Web App Scanning</option>
+                                            <option value="api-security">API Security Testing</option>
+                                            <option value="binary-analysis">Binary Analysis</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="chat-actions">
+                                    <button class="btn-icon"><i data-lucide="share-2"></i></button>
+                                    <button class="btn-icon"><i data-lucide="trash-2"></i></button>
+                                </div>
+                            </div>
+                            <div class="messages-container" id="messages-list">
+                                <div class="message system">
+                                    <div class="avatar"><i data-lucide="bot"></i></div>
+                                    <div class="content">
+                                        System initialized. 🤖 I am ready to assist. Please select a <strong>security role</strong> above or type a command to begin your orchestration.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <div class="input-wrapper nm-inset">
+                                    <textarea id="chat-input" placeholder="Enter target OR conversational command..."></textarea>
+                                    <div class="input-actions">
+                                        <button class="btn-action"><i data-lucide="paperclip"></i></button>
+                                        <button class="btn-action"><i data-lucide="sparkles"></i></button>
+                                        <button class="btn-send" id="send-btn"><i data-lucide="send"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="webshells" class="page-section">
+                    <div class="section-header">
+                        <h1>WebShell <span>Orchestration</span></h1>
+                        <button class="btn btn-primary"><i data-lucide="plus"></i> Add Connection</button>
+                    </div>
+                    <div class="glass webshell-container nm-flat">
+                        <div class="shell-header">
+                            <div class="shell-tabs">
+                                <div class="shell-tab active" data-tab="terminal">Terminal</div>
+                                <div class="shell-tab" data-tab="files">File Manager</div>
+                                <div class="shell-tab" data-tab="ai-assistant">AI Assistant</div>
+                                <div class="shell-tab" data-tab="settings">Config</div>
+                            </div>
+                        </div>
+                        <div class="shell-body terminal-mock" id="shell-terminal">
+                            <div class="terminal-content">
+                                <div class="line"><span class="prompt">root@cyberstrike:~#</span> <span class="cursor"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="knowledge" class="page-section">
+                    <div class="section-header">
+                        <h1>Knowledge <span>Base</span></h1>
+                        <div class="header-actions">
+                            <button class="btn btn-outline"><i data-lucide="refresh-cw"></i> Re-index</button>
+                        </div>
+                    </div>
+                    <div class="glass knowledge-grid">
+                        <div class="knowledge-sidebar">
+                            <div class="category-list">
+                                <div class="category-item active">SQL Injection</div>
+                                <div class="category-item">XSS Payloads</div>
+                                <div class="category-item">Cloud Security</div>
+                                <div class="category-item">API Fuzzing</div>
+                            </div>
+                        </div>
+                        <div class="knowledge-content">
+                            <div class="knowledge-article">
+                                <h2>Automated SQL Injection Testing</h2>
+                                <p>This module describes the methodology for detecting and exploiting SQL injection vulnerabilities using AI agents...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings" class="page-section">
+                    <div class="section-header">
+                        <h1>Platform <span>Settings</span></h1>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                    <div class="glass settings-grid nm-flat">
+                        <div class="settings-group">
+                            <h3>AI Engine Configuration</h3>
+                            <div class="settings-item">
+                                <label>AI Provider</label>
+                                <select>
+                                    <option>OpenAI (GPT-4o)</option>
+                                    <option>DeepSeek (V3)</option>
+                                    <option>Anthropic (Claude 3.5)</option>
+                                </select>
+                            </div>
+                            <div class="settings-item">
+                                <label>API Key</label>
+                                <input type="password" placeholder="sk-**********" value="sk-xxxxxxxxxxxxxxxx">
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <h3>MCP Protocol</h3>
+                            <div class="settings-item">
+                                <label>Enable MCP Server</label>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="settings-item">
+                                <label>MCP Port</label>
+                                <input type="number" value="8081">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                    <div class="section-header">
+                        <h1>Security <span>Tools</span></h1>
+                    </div>
+                    <div class="tools-grid glass">
+                        <div class="tool-list-empty">
+                            <i data-lucide="search" size="48"></i>
+                            <p>Loading security tools from YAML recipes...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vulnerabilities" class="page-section">
+                    <div class="section-header">
+                        <h1>Detected <span>Vulnerabilities</span></h1>
+                    </div>
+                    <div class="vuln-table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Severity</th>
+                                    <th>Title</th>
+                                    <th>Target</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="webshell" class="page-section">
+                    <div class="section-header">
+                        <h1>WebShell <span>Intelligence</span></h1>
+                    </div>
+                    <div class="webshell-container glass">
+                        <div class="shell-header">
+                            <div class="shell-tabs">
+                                <div class="shell-tab active">Interactive Terminal</div>
+                                <div class="shell-tab">File Manager</div>
+                            </div>
+                        </div>
+                        <div class="shell-body">
+                            <div class="terminal-mock">
+                                <div class="terminal-line"><span class="prompt">$</span> whoami</div>
+                                <div class="terminal-line">www-data</div>
+                                <div class="terminal-line"><span class="prompt">$</span> <span class="cursor"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="knowledge" class="page-section">
+                    <div class="section-header">
+                        <h1>Knowledge <span>Base</span></h1>
+                    </div>
+                    <div class="knowledge-grid">
+                        <div class="kb-search glass">
+                            <input type="text" placeholder="Search security documentation...">
+                        </div>
+                        <div class="kb-content glass">
+                            <p>Select a topic to view security intelligence.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings" class="page-section">
+                    <div class="section-header">
+                        <h1>System <span>Settings</span></h1>
+                    </div>
+                    <div class="settings-grid glass">
+                        <div class="settings-item">
+                            <label>API Provider</label>
+                            <select><option>OpenAI (GPT-4)</option><option>Anthropic (Claude 3.5)</option></select>
+                        </div>
+                        <div class="settings-item">
+                            <label>API Key</label>
+                            <input type="password" value="******************">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app_v3.js"></script>
+    <script>
+        // Initial icon creation
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

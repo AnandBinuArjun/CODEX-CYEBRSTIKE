@@ -1,0 +1,16 @@
+name: "amass"
+enabled: true
+command: "amass"
+args: ["enum"]
+short_description: "In-depth Attack Surface Management and asset discovery tool."
+parameters:
+  - name: "domain"
+    type: "string"
+    description: "Target Domain"
+    required: true
+    flag: "-d"
+  - name: "passive"
+    type: "boolean"
+    description: "Passive enumeration mode"
+    required: false
+    flag: "-passive"

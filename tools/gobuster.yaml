@@ -1,0 +1,24 @@
+name: "gobuster"
+command: "gobuster"
+args: ["dir", "-u", "{url}", "-w", "{wordlist}"]
+enabled: true
+short_description: "Tool used to discover hidden files and directories on web servers."
+parameters:
+  - name: "url"
+    type: "string"
+    description: "Target URL"
+    required: true
+  - name: "wordlist"
+    type: "string"
+    description: "Path to wordlist file"
+    required: true
+    default: "/usr/share/wordlists/dirb/common.txt"
+  - name: "threads"
+    type: "integer"
+    flag: "-t"
+    description: "Number of threads (default 10)"
+    default: 10
+  - name: "status_codes"
+    type: "string"
+    flag: "-s"
+    description: "Comma-separated status codes to show (default 200,204,301,302,307,401,403)"

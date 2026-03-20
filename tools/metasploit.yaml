@@ -1,0 +1,16 @@
+name: "metasploit"
+enabled: true
+command: "msfconsole"
+args: ["-q", "-x"]
+short_description: "The world's most used penetration testing framework."
+parameters:
+  - name: "command"
+    type: "string"
+    description: "Metasploit command string (e.g., 'use exploit/multi/handler')"
+    required: true
+    flag: ""
+  - name: "payload"
+    type: "string"
+    description: "Payload string"
+    required: false
+    flag: "set PAYLOAD"

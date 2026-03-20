@@ -1,0 +1,16 @@
+name: "nikto"
+enabled: true
+command: "nikto"
+args: ["-h"]
+short_description: "Comprehensive web server vulnerability scanner."
+parameters:
+  - name: "target"
+    type: "string"
+    description: "Target URL or IP"
+    required: true
+    flag: "-h"
+  - name: "port"
+    type: "string"
+    description: "Target Port"
+    required: false
+    flag: "-p"

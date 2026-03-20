@@ -1,0 +1,24 @@
+name: "ffuf"
+command: "ffuf"
+args: ["-u", "{url}/FUZZ", "-w", "{wordlist}"]
+enabled: true
+short_description: "Fast web fuzzer written in Go."
+parameters:
+  - name: "url"
+    type: "string"
+    description: "Target URL (e.g. http://example.com)"
+    required: true
+  - name: "wordlist"
+    type: "string"
+    description: "Path to wordlist file"
+    required: true
+    default: "/usr/share/wordlists/dirb/common.txt"
+  - name: "threads"
+    type: "integer"
+    flag: "-t"
+    description: "Number of threads (default 40)"
+    default: 40
+  - name: "status_codes"
+    type: "string"
+    flag: "-fc"
+    description: "Filter status codes (e.g. 404,500)"

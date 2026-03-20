@@ -1,0 +1,21 @@
+name: "masscan"
+enabled: true
+command: "masscan"
+args: ["--ports"]
+short_description: "Massive port scanner; the fastest port scanner in the world."
+parameters:
+  - name: "target"
+    type: "string"
+    description: "Target IP range"
+    required: true
+    flag: ""
+  - name: "ports"
+    type: "string"
+    description: "Target ports (e.g., 80,443,1-1024)"
+    required: true
+    flag: "--ports"
+  - name: "rate"
+    type: "string"
+    description: "Packets per second rate"
+    required: false
+    flag: "--rate"

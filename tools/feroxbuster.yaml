@@ -1,0 +1,16 @@
+name: "feroxbuster"
+enabled: true
+command: "feroxbuster"
+args: ["-u"]
+short_description: "A fast, recursive content discovery tool."
+parameters:
+  - name: "url"
+    type: "string"
+    description: "Target URL"
+    required: true
+    flag: "-u"
+  - name: "wordlist"
+    type: "string"
+    description: "Path to wordlist"
+    required: false
+    flag: "-w"

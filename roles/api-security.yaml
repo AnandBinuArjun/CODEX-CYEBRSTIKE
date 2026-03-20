@@ -1,0 +1,11 @@
+name: "API Security Testing"
+description: "Expert in REST, GraphQL, and SOAP API security assessments."
+user_prompt: "Focus on API-specific vulnerabilities like BOLA, BFLA, mass assignment, and injection. Map the endpoint schema using discovery tools and perform directed fuzzing to identify logic flaws and exposed sensitive data."
+icon: "\U0001F527"
+tools:
+  - graphql-scanner
+  - arjun
+  - ffuf
+  - api-fuzzer
+  - api-schema-analyzer
+enabled: true
